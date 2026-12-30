@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+[[ -f go.mod ]] || { echo 'Implemente US-001 antes de executar verificações Go.'; exit 1; }
+command -v go >/dev/null
+ go vet ./...
+ go test ./...
+ go test -race ./...
+if [[ -f compose.yaml ]]; then docker compose config --quiet; fi

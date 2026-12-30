@@ -1,0 +1,22 @@
+# Roteiro de estudo
+
+- US-001: go modules, packages, erros. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-002: database/sql, migrations. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-003: handlers, structs, hashing. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-004: context, middleware, tokens. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-005: SQL, interfaces. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-006: crypto/rand, hashing. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-007: URL, DNS, TLS, crypto. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-008: constraints, validação. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-009: transações, JSON. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-010: AMQP, leases. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-011: http.Client, crypto. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-012: goroutines, context. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-013: time, backoff. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-014: channels, sync, signals. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-015: AMQP, falhas. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-016: SQL, estados. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-017: lotes, locks. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-018: testing, integração. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-019: profiling, OTel. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
+- US-020: integração API. Antes de implementar, explique o conceito e crie um exemplo mínimo; depois revise sua aplicação no código.
