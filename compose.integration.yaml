@@ -1,0 +1,56 @@
+name: "eventbridge-it-${EVENTBRIDGE_TEST_RUN_ID:?integration run ID is required}"
+
+services:
+  postgres-test:
+    image: postgres:18.7-trixie
+    user: postgres
+    command: ["postgres", "-c", "eventbridge.test_run_id=${EVENTBRIDGE_TEST_RUN_ID}"]
+    environment:
+      POSTGRES_DB: eventbridge_test
+      POSTGRES_USER: eventbridge_test
+      POSTGRES_PASSWORD: "${DB_TEST_PASSWORD:?DB_TEST_PASSWORD is required}"
+    tmpfs:
+      - /var/lib/postgresql:mode=1777
+    networks:
+      - integration
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 2s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+
+  integration:
+    image: golang:1.27.5-trixie
+    user: "${EVENTBRIDGE_UID:?local UID is required}:${EVENTBRIDGE_GID:?local GID is required}"
+    working_dir: /workspace
+    command: ["go", "test", "-tags=integration", "-count=1", "-v", "./tests/integration/..."]
+    environment:
+      APP_ENV: test
+      EVENTBRIDGE_TEST_RUN_ID: "${EVENTBRIDGE_TEST_RUN_ID}"
+      DB_HOST: postgres-test
+      DB_PORT: "5432"
+      DB_NAME: eventbridge_test
+      DB_USER: eventbridge_test
+      DB_PASSWORD: "${DB_TEST_PASSWORD:?DB_TEST_PASSWORD is required}"
+      GOCACHE: /cache/go-build
+      GOMODCACHE: /cache/go-mod
+      GOTOOLCHAIN: local
+      GOPROXY: "off"
+    volumes:
+      - ./go.mod:/workspace/go.mod:ro
+      - ./go.sum:/workspace/go.sum:ro
+      - ./cmd:/workspace/cmd:ro
+      - ./internal:/workspace/internal:ro
+      - ./migrations:/workspace/migrations:ro
+      - ./tests:/workspace/tests:ro
+      - ./.cache/go-build:/cache/go-build
+      - ./.cache/go-mod:/cache/go-mod
+    networks:
+      - integration
+
+networks:
+  integration:
+    internal: true

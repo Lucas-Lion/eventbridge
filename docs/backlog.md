@@ -5,14 +5,14 @@
 - Objetivo: Inicializar módulo Go, estrutura mínima, configuração e Docker Compose para PostgreSQL/RabbitMQ; healthchecks; validar dependências.
 - Estudo: go modules, packages, erros
 - Critérios de aceite: go.mod válido; compose config válido; serviços saudáveis quando Docker disponível; sem lógica de negócio.
-- Estado: aguardando revisão
+- Estado: concluído
 
 ## US-002 — Foundation
 
 - Objetivo: Criar migrations e conexão PostgreSQL.
 - Estudo: database/sql, migrations
 - Critérios de aceite: Schema inicial versionado; up/down em banco descartável; constraints verificadas.
-- Estado: pendente
+- Estado: aguardando revisão
 
 ## US-003 — Auth
 
